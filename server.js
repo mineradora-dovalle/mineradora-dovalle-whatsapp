@@ -146,8 +146,18 @@ async function enviarWhatsApp(payload) {
   return dados;
 }
 
-// 1) Lista com os 6 setores
+// 1) Lista com os 6 setores — faixa verde enviada como imagem separada
+// (a Meta rejeita imagem como cabeçalho da lista: erro 131009
+// "Text cannot be null for header type text"), seguida da lista com
+// cabeçalho de texto, que é o formato que já funcionava.
 async function enviarListaSetores(para) {
+  await enviarWhatsApp({
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: para,
+    type: 'image',
+    image: { link: 'https://mineradora-dovalle-whatsapp.onrender.com/faixa.jpg' },
+  });
   return enviarWhatsApp({
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
@@ -155,7 +165,7 @@ async function enviarListaSetores(para) {
     type: 'interactive',
     interactive: {
       type: 'list',
-      header: { type: 'image', image: { link: 'https://mineradora-dovalle-whatsapp.onrender.com/faixa.jpg' } },
+      header: { type: 'text', text: 'Mineradora DoValle ⛏️' },
       body: {
         text: 'Olá! Você entrou em contato com a *Mineradora DoValle*.\n\nPara agilizar seu atendimento, escolha o setor desejado:',
       },
