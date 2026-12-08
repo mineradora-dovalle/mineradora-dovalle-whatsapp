@@ -155,7 +155,7 @@ async function enviarListaSetores(para) {
     type: 'interactive',
     interactive: {
       type: 'list',
-      header: { type: 'text', text: 'Mineradora DoValle ⛏️' },
+      header: { type: 'image', image: { link: 'https://mineradora-dovalle-whatsapp.onrender.com/faixa.jpg' } },
       body: {
         text: 'Olá! Você entrou em contato com a *Mineradora DoValle*.\n\nPara agilizar seu atendimento, escolha o setor desejado:',
       },
@@ -214,6 +214,9 @@ async function enviarTexto(para, texto) {
 // Rotas
 // ---------------------------------------------------------------------------
 app.get('/', (_req, res) => res.send('Bot Mineradora DoValle — WhatsApp Cloud API no ar. Use /webhook para a Meta.'));
+
+// Faixa verde com o logo (cabeçalho da lista no WhatsApp)
+app.get('/faixa.jpg', (_req, res) => res.sendFile(path.join(__dirname, 'faixa.jpg')));
 
 // Contagem por setor (só números, nenhum telefone nem mensagem): GET /contagem
 app.get('/contagem', (_req, res) => {
