@@ -201,6 +201,31 @@ async function enviarBotaoSetor(para, setor) {
   });
 }
 
+// Botão de localização — abre o Google Maps da Pedreira Dovalle
+async function enviarBotaoLocalizacao(para) {
+  return enviarWhatsApp({
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: para,
+    type: 'interactive',
+    interactive: {
+      type: 'cta_url',
+      header: { type: 'text', text: '📍 Mineradora DoValle' },
+      body: {
+        text: 'Estamos na *Rodovia Presidente Dutra, Km 187 - Morro Grande, Santa Isabel - SP*.\n\nToque no botão abaixo para ver nossa localização no mapa e traçar a rota.',
+      },
+      footer: { text: 'Mineradora DoValle ⛏️' },
+      action: {
+        name: 'cta_url',
+        parameters: {
+          display_text: 'Ver localização no mapa',
+          url: 'https://maps.app.goo.gl/WfHPKaCZJPhFiD9RA',
+        },
+      },
+    },
+  });
+}
+
 async function enviarTexto(para, texto) {
   return enviarWhatsApp({
     messaging_product: 'whatsapp',
@@ -288,6 +313,10 @@ app.post('/webhook', async (req, res) => {
     }
 
     const textoNormalizado = normalizar(textoDigitado);
+    if (textoNormalizado.includes('localiza') || textoNormalizado.includes('onde fica') || textoNormalizado.includes('onde voces ficam') || textoNormalizado.includes('endereco') || textoNormalizado.includes('mapa') || textoNormalizado.includes('rota') || textoNormalizado.includes('como chegar') || textoNormalizado.includes('como chego')) {
+      await enviarBotaoLocalizacao(de);
+      return;
+    }
     if (SAUDACOES.some(s => textoNormalizado.includes(s)) || textoNormalizado === '') {
       contagem.listas_enviadas += 1;
       salvarContagem();
