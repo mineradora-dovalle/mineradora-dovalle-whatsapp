@@ -36,9 +36,8 @@ app.use(express.json({
 // ---------------------------------------------------------------------------
 // Setores — cada um com seu número (não centralizar)
 // ---------------------------------------------------------------------------
-function linkSetor(numeroWa, nomeSetor) {
-  const texto = `Olá, vim pelo atendimento da Mineradora DoValle, preciso falar com ${nomeSetor}`;
-  return `https://wa.me/${numeroWa}?text=${encodeURIComponent(texto)}`;
+function linkSetor(numeroWa) {
+  return `https://wa.me/${numeroWa}`;
 }
 
 const SETORES = [
@@ -50,7 +49,7 @@ const SETORES = [
   { numero: '6', id: 'setor_vendas',      nome: 'Vendas',       emoji: '📈', telefone: '(11) 92787-0408', wa: '5511927870408', palavras: ['vendas', 'venda', 'comprar', 'pedido', 'orçamento', 'orcamento', 'preço', 'preco'] },
   { numero: '7', id: 'setor_expedicao',  nome: 'Expedição',    emoji: '🚚', telefone: '(11) 98916-9993', wa: '5511989169993', palavras: ['expedicao', 'expedição', 'entrega', 'envio', 'carregamento', 'despacho'] },
 ];
-for (const s of SETORES) s.link = linkSetor(s.wa, s.nome);
+for (const s of SETORES) s.link = linkSetor(s.wa);
 
 // ---------------------------------------------------------------------------
 // Contagem por setor — para o Dovalle acompanhar se os clientes estão
@@ -195,7 +194,7 @@ async function enviarBotaoSetor(para, setor) {
         name: 'cta_url',
         parameters: {
           display_text: setor.nome, // botão com o nome do setor, não o link/número
-          url: setor.link,          // https://wa.me/55...?text=Olá, vim pelo...
+          url: setor.link,          // https://wa.me/55... (sem mensagem pré-preenchida)
         },
       },
     },
