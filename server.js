@@ -158,6 +158,9 @@ async function enviarListaSetores(para) {
     type: 'image',
     image: { link: 'https://mineradora-dovalle-whatsapp.onrender.com/faixa.jpg' },
   });
+  // A Meta demora para buscar a imagem pelo link; sem essa pausa a lista
+  // (texto) chega antes e a imagem aparece abaixo dela.
+  await new Promise(r => setTimeout(r, 4000));
   return enviarWhatsApp({
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
