@@ -146,21 +146,8 @@ async function enviarWhatsApp(payload) {
   return dados;
 }
 
-// 1) Lista com os 6 setores — faixa verde enviada como imagem separada
-// (a Meta rejeita imagem como cabeçalho da lista: erro 131009
-// "Text cannot be null for header type text"), seguida da lista com
-// cabeçalho de texto, que é o formato que já funcionava.
+// 1) Lista com os 6 setores (layout original, sem imagem)
 async function enviarListaSetores(para) {
-  await enviarWhatsApp({
-    messaging_product: 'whatsapp',
-    recipient_type: 'individual',
-    to: para,
-    type: 'image',
-    image: { link: 'https://mineradora-dovalle-whatsapp.onrender.com/faixa.jpg' },
-  });
-  // A Meta demora para buscar a imagem pelo link; sem essa pausa a lista
-  // (texto) chega antes e a imagem aparece abaixo dela.
-  await new Promise(r => setTimeout(r, 4000));
   return enviarWhatsApp({
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
