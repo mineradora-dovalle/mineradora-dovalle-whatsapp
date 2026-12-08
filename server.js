@@ -149,7 +149,7 @@ async function enviarWhatsApp(payload) {
 
 // 1) Lista com os 7 setores (layout original, sem imagem)
 async function enviarListaSetores(para) {
-  return enviarWhatsApp({
+  await enviarWhatsApp({
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
     to: para,
@@ -174,6 +174,8 @@ async function enviarListaSetores(para) {
       },
     },
   });
+  // Logo abaixo da lista, só o botão de localização
+  return enviarBotaoLocalizacao(para);
 }
 
 // 2) Botão com o NOME do setor — abre direto o WhatsApp daquele setor
@@ -210,9 +212,9 @@ async function enviarBotaoLocalizacao(para) {
     type: 'interactive',
     interactive: {
       type: 'cta_url',
-      header: { type: 'text', text: '📍 Mineradora DoValle' },
+      header: { type: 'text', text: 'Mineradora DoValle ⛏️' },
       body: {
-        text: 'Estamos na *Rodovia Presidente Dutra, Km 187 - Morro Grande, Santa Isabel - SP*.\n\nToque no botão abaixo para ver nossa localização no mapa e traçar a rota.',
+        text: '📍 Localização',
       },
       footer: { text: 'Mineradora DoValle ⛏️' },
       action: {
