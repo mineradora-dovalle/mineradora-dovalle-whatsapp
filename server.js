@@ -212,11 +212,9 @@ async function enviarBotaoLocalizacao(para) {
     type: 'interactive',
     interactive: {
       type: 'cta_url',
-      header: { type: 'text', text: 'Mineradora DoValle ⛏️' },
       body: {
-        text: '📍 Localização',
+        text: '📍',
       },
-      footer: { text: 'Mineradora DoValle ⛏️' },
       action: {
         name: 'cta_url',
         parameters: {
