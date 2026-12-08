@@ -213,7 +213,7 @@ async function enviarBotaoLocalizacao(para) {
     interactive: {
       type: 'cta_url',
       body: {
-        text: '.',
+        text: ' ',
       },
       action: {
         name: 'cta_url',
