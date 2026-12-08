@@ -279,6 +279,7 @@ app.post('/webhook', async (req, res) => {
       return;
     }
 
+    console.log('[webhook] Mensagem recebida de', de, 'texto:', textoDigitado);
     const setor = acharSetor(textoDigitado, idInterativo);
     if (setor) {
       // Cliente escolheu o setor (por lista, botão, número 1-6 ou nome digitado)
