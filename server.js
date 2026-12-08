@@ -213,13 +213,13 @@ async function enviarBotaoLocalizacao(para) {
     interactive: {
       type: 'cta_url',
       body: {
-        text: '📍',
+        text: '.',
       },
       action: {
         name: 'cta_url',
         parameters: {
           display_text: '📍 Localização',
-          url: 'https://maps.app.goo.gl/WfHPKaCZJPhFiD9RA',
+          url: 'https://www.google.com/maps/dir/?api=1&destination=-23.358677,-46.205493&travelmode=driving',
         },
       },
     },
