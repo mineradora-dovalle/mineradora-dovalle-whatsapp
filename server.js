@@ -220,7 +220,7 @@ async function enviarBotaoLocalizacao(para) {
       action: {
         name: 'cta_url',
         parameters: {
-          display_text: 'Ver localização no mapa',
+          display_text: '📍 Localização',
           url: 'https://maps.app.goo.gl/WfHPKaCZJPhFiD9RA',
         },
       },
