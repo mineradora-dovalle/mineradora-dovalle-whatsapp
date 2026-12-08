@@ -43,11 +43,11 @@ function linkSetor(numeroWa, nomeSetor) {
 
 const SETORES = [
   { numero: '1', id: 'setor_almoxarifado', nome: 'Almoxarifado', emoji: '📦', telefone: '(11) 96120-2582', wa: '5511961202582', palavras: ['almox', 'almoxarifado', 'estoque', 'material'] },
-  { numero: '2', id: 'setor_comercial',   nome: 'Comercial',    emoji: '🤝', telefone: '(11) 91313-2665', wa: '5511913132665', palavras: ['comercial', 'parceria', 'contrato'] },
-  { numero: '3', id: 'setor_financeiro',  nome: 'Financeiro',   emoji: '💰', telefone: '(11) 98966-2213', wa: '5511989662213', palavras: ['financeiro', 'pagamento', 'boleto', 'cobrança', 'cobranca'] },
-  { numero: '4', id: 'setor_rh',          nome: 'RH',           emoji: '👷', telefone: '(11) 98962-8702', wa: '5511989628702', palavras: ['rh', 'recursos humanos', 'vaga', 'emprego', 'curriculo', 'currículo'] },
+  { numero: '2', id: 'setor_comercial',   nome: 'Comercial',    emoji: '💼', telefone: '(11) 91313-2665', wa: '5511913132665', palavras: ['comercial', 'parceria', 'contrato'] },
+  { numero: '3', id: 'setor_financeiro',  nome: 'Financeiro',   emoji: '🏦', telefone: '(11) 98966-2213', wa: '5511989662213', palavras: ['financeiro', 'pagamento', 'boleto', 'cobrança', 'cobranca'] },
+  { numero: '4', id: 'setor_rh',          nome: 'RH',           emoji: '👥', telefone: '(11) 98962-8702', wa: '5511989628702', palavras: ['rh', 'recursos humanos', 'vaga', 'emprego', 'curriculo', 'currículo'] },
   { numero: '5', id: 'setor_faturamento', nome: 'Faturamento',  emoji: '🧾', telefone: '(11) 94576-8698', wa: '5511945768698', palavras: ['faturamento', 'nota fiscal', 'fatura', 'nfe'] },
-  { numero: '6', id: 'setor_vendas',      nome: 'Vendas',       emoji: '🛒', telefone: '(11) 92787-0408', wa: '5511927870408', palavras: ['vendas', 'venda', 'comprar', 'pedido', 'orçamento', 'orcamento', 'preço', 'preco'] },
+  { numero: '6', id: 'setor_vendas',      nome: 'Vendas',       emoji: '📈', telefone: '(11) 92787-0408', wa: '5511927870408', palavras: ['vendas', 'venda', 'comprar', 'pedido', 'orçamento', 'orcamento', 'preço', 'preco'] },
   { numero: '7', id: 'setor_expedicao',  nome: 'Expedição',    emoji: '🚚', telefone: '(11) 98916-9993', wa: '5511989169993', palavras: ['expedicao', 'expedição', 'entrega', 'envio', 'carregamento', 'despacho'] },
 ];
 for (const s of SETORES) s.link = linkSetor(s.wa, s.nome);
