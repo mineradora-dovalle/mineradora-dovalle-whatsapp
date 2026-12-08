@@ -1,6 +1,6 @@
 // Bot gratuito da Mineradora DoValle — WhatsApp Cloud API (Meta)
 // Número principal = só direcionamento. Cada setor tem seu próprio WhatsApp.
-// Fluxo: cliente manda "oi" -> bot mostra lista com os 6 setores
+// Fluxo: cliente manda "oi" -> bot mostra lista com os 7 setores
 //        -> cliente escolhe -> bot envia botão com o NOME do setor
 //        -> botão abre direto o WhatsApp daquele setor (wa.me)
 
@@ -48,6 +48,7 @@ const SETORES = [
   { numero: '4', id: 'setor_rh',          nome: 'RH',           emoji: '👷', telefone: '(11) 98962-8702', wa: '5511989628702', palavras: ['rh', 'recursos humanos', 'vaga', 'emprego', 'curriculo', 'currículo'] },
   { numero: '5', id: 'setor_faturamento', nome: 'Faturamento',  emoji: '🧾', telefone: '(11) 94576-8698', wa: '5511945768698', palavras: ['faturamento', 'nota fiscal', 'fatura', 'nfe'] },
   { numero: '6', id: 'setor_vendas',      nome: 'Vendas',       emoji: '🛒', telefone: '(11) 92787-0408', wa: '5511927870408', palavras: ['vendas', 'venda', 'comprar', 'pedido', 'orçamento', 'orcamento', 'preço', 'preco'] },
+  { numero: '7', id: 'setor_expedicao',  nome: 'Expedição',    emoji: '🚚', telefone: '(11) 98916-9993', wa: '5511989169993', palavras: ['expedicao', 'expedição', 'entrega', 'envio', 'carregamento', 'despacho'] },
 ];
 for (const s of SETORES) s.link = linkSetor(s.wa, s.nome);
 
@@ -114,7 +115,7 @@ function acharSetor(textoOriginal, idInterativo) {
     const porId = SETORES.find(s => s.id === idInterativo);
     if (porId) return porId;
   }
-  if (/^[1-6]$/.test(texto)) return SETORES.find(s => s.numero === texto);
+  if (/^[1-7]$/.test(texto)) return SETORES.find(s => s.numero === texto);
   for (const s of SETORES) {
     if (texto === normalizar(s.nome)) return s;
     if (s.palavras.some(p => texto.includes(normalizar(p)))) return s;
@@ -146,7 +147,7 @@ async function enviarWhatsApp(payload) {
   return dados;
 }
 
-// 1) Lista com os 6 setores (layout original, sem imagem)
+// 1) Lista com os 7 setores (layout original, sem imagem)
 async function enviarListaSetores(para) {
   return enviarWhatsApp({
     messaging_product: 'whatsapp',
