@@ -159,7 +159,7 @@ async function enviarListaSetores(para) {
       body: {
         text: 'Olá! Você entrou em contato com a *Mineradora DoValle*.\n\nPara agilizar seu atendimento, escolha o setor desejado:',
       },
-      footer: { text: 'Este número é utilizado exclusivamente para direcionamento aos setores.' },
+      footer: { text: 'Número só para direcionamento.' },
       action: {
         button: 'Ver setores',
         sections: [{
