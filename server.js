@@ -189,9 +189,8 @@ async function enviarBotaoSetor(para, setor) {
       type: 'cta_url',
       header: { type: 'text', text: `${setor.emoji} ${setor.nome}` },
       body: {
-        text: `Você escolheu *${setor.nome}*.\n\nToque no botão abaixo para abrir direto o WhatsApp do setor ${setor.nome} ${setor.telefone}.`,
+        text: `Toque no botão abaixo para abrir o WhatsApp do setor ${setor.nome}.`,
       },
-      footer: { text: 'Mineradora DoValle ⛏️' },
       action: {
         name: 'cta_url',
         parameters: {
