@@ -259,6 +259,18 @@ app.post('/logoff-expedicao', (req, res) => {
 });
 app.get('/logoff-expedicao', (_req, res) => res.json(ultimoLogoff || { resultado: null }));
 
+// Varredura de equipamentos da rede interna, feita pelo servidor:
+// POST /rede-scan com { equipamentos: [{ ip, mac, nome }] }, GET lê a última.
+let ultimoScan = null;
+app.post('/rede-scan', (req, res) => {
+  const equipamentos = req.body && req.body.equipamentos;
+  if (!Array.isArray(equipamentos)) return res.sendStatus(400);
+  ultimoScan = { equipamentos, recebido_em: new Date().toISOString() };
+  console.log('[rede-scan]', equipamentos.length, 'equipamentos');
+  res.sendStatus(200);
+});
+app.get('/rede-scan', (_req, res) => res.json(ultimoScan || { equipamentos: null }));
+
 // Verificação do webhook pela Meta (GET /webhook?hub.mode=subscribe&hub.verify_token=...&hub.challenge=...)
 app.get('/webhook', (req, res) => {
   const mode = req.query['hub.mode'];
