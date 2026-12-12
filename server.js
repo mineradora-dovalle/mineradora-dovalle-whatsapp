@@ -247,6 +247,18 @@ app.get('/contagem', (_req, res) => {
   res.json({ ...contagem, atualizado_em: new Date().toISOString() });
 });
 
+// Resultado do encerramento do usuário expedicao no servidor:
+// o script do servidor faz POST /logoff-expedicao com { resultado, detalhe }
+// e a jarvis lê o último resultado em GET /logoff-expedicao.
+let ultimoLogoff = null;
+app.post('/logoff-expedicao', (req, res) => {
+  const { resultado, detalhe } = req.body || {};
+  if (!['ENCERRADO', 'NAO_LOGADO', 'ERRO'].includes(resultado)) return res.sendStatus(400);
+  ultimoLogoff = { resultado, detalhe: String(detalhe || ''), recebido_em: new Date().toISOString() };
+  console.log('[logoff]', ultimoLogoff);
+});
+app.get('/logoff-expedicao', (_req, res) => res.json(ultimoLogoff || { resultado: null }));
+
 // Verificação do webhook pela Meta (GET /webhook?hub.mode=subscribe&hub.verify_token=...&hub.challenge=...)
 app.get('/webhook', (req, res) => {
   const mode = req.query['hub.mode'];
